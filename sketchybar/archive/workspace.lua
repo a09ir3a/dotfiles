@@ -1,0 +1,45 @@
+-- local function create_workspaces()
+--     local spaces = {}
+--     for i = 1, 10 do
+--         local sid = tostring(i)
+--
+--         spaces[sid] = sbar.add("item", "space." .. sid, {
+--             label = {
+--                 string = sid,
+--                 color = 0x80ffffff,
+--             },
+--             padding_right = 20,
+--         })
+--     end
+--     return spaces
+-- end
+--
+-- local function highlight_focused(spaces, focused)
+--     for sid, item in pairs(spaces) do
+--         local is_focused = (sid == focused)
+--         item:set({
+--             label = {
+--                 color = is_focused and 0xffffffff or 0x80ffffff,
+--                 font = {
+--                     style = is_focused and "extrabold" or "semibold",
+--                 },
+--             },
+--         })
+--     end
+-- end
+--
+-- local function sync_focused_workspace(spaces)
+--     sbar.exec("aerospace list-workspaces --focused", function(focused)
+--         focused = focused:gsub("%s+", "")
+--         highlight_focused(spaces, focused)
+--     end)
+-- end
+--
+-- local space_watcher = sbar.add("item", { drawing = false, updates = true })
+-- local spaces = create_workspaces()
+-- sync_focused_workspace(spaces)
+--
+-- space_watcher:subscribe("aerospace_workspace_change", function(env)
+--     local focused = env.FOCUSED_WORKSPACE
+--     highlight_focused(spaces, focused)
+-- end)
